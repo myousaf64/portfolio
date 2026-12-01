@@ -204,8 +204,7 @@ function buildCursor() {
 
 function moveCursor() {
   if (!dot) return;
-  dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
-  // The ring eases toward the dot, so it trails on a fast move.
+  // The dot moves in onPointerMove. The ring eases toward the dot, so it trails on a fast move.
   ringPos.x += (pointer.x - ringPos.x) * 0.18;
   ringPos.y += (pointer.y - ringPos.y) * 0.18;
   ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`;
@@ -238,6 +237,8 @@ function onPointerMove(event) {
   pointer.y = event.clientY;
   pointer.active = true;
   pointer.movedAt = performance.now();
+  // Move the dot on the event itself, so a slow frame never makes the cursor lag.
+  if (dot) dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
 
   const card = event.target.closest?.(".card");
   if (card !== tilted) clearTilt();
