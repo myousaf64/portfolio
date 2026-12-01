@@ -8,7 +8,7 @@ const coarseQuery = window.matchMedia("(pointer: coarse)");
 
 /* ---------- shared pointer state ---------- */
 
-const pointer = { x: -9999, y: -9999, active: false };
+const pointer = { x: -9999, y: -9999, active: false, movedAt: 0 };
 
 /* ---------- canvas ---------- */
 
@@ -66,54 +66,103 @@ function resize() {
   seed();
 }
 
+// Links are grouped into alpha bands and stroked once per band: a few draw calls a
+// frame instead of one per link. Squared distances skip the square root for far pairs.
+const BANDS = 4;
+const bands = Array.from({ length: BANDS }, () => []);
+
+function addLink(x1, y1, x2, y2, alpha) {
+  bands[Math.min(BANDS - 1, Math.floor(alpha * BANDS))].push(x1, y1, x2, y2);
+}
+
+// The dark theme glow is drawn once into a sprite. shadowBlur on every node, every
+// frame, was the most expensive call on the canvas.
+const R_MAX = 2.4;
+let sprite = null;
+let spriteKey = "";
+
+function glowSprite() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const key = `${palette.node}|${palette.glow}|${dpr}`;
+  if (key === spriteKey) return sprite;
+  const half = R_MAX + palette.glow * 2;
+  sprite = document.createElement("canvas");
+  sprite.width = sprite.height = Math.ceil(half * 2 * dpr);
+  const s = sprite.getContext("2d");
+  s.scale(dpr, dpr);
+  s.fillStyle = palette.node;
+  s.shadowColor = palette.node;
+  s.shadowBlur = palette.glow;
+  s.beginPath();
+  s.arc(half, half, R_MAX, 0, Math.PI * 2);
+  s.fill();
+  sprite.half = half;
+  spriteKey = key;
+  return sprite;
+}
+
 function draw() {
   ctx.clearRect(0, 0, width, height);
   ctx.lineWidth = 1;
 
-  // Links first, so a node sits on top of the lines that reach it.
-  ctx.strokeStyle = palette.link;
+  bands.forEach((b) => (b.length = 0));
+  const link2 = LINK * LINK;
+  const cursor2 = CURSOR_LINK * CURSOR_LINK;
   for (let i = 0; i < nodes.length; i += 1) {
     const a = nodes[i];
     for (let j = i + 1; j < nodes.length; j += 1) {
       const b = nodes[j];
       const dx = a.x - b.x;
       const dy = a.y - b.y;
-      const d = Math.hypot(dx, dy);
-      if (d > LINK) continue;
-      ctx.globalAlpha = 1 - d / LINK;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
+      const d2 = dx * dx + dy * dy;
+      if (d2 > link2) continue;
+      addLink(a.x, a.y, b.x, b.y, 1 - Math.sqrt(d2) / LINK);
     }
     if (!pointer.active) continue;
     const dx = a.x - pointer.x;
     const dy = a.y - pointer.y;
-    const d = Math.hypot(dx, dy);
-    if (d > CURSOR_LINK) continue;
-    ctx.globalAlpha = 1 - d / CURSOR_LINK;
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(pointer.x, pointer.y);
-    ctx.stroke();
+    const d2 = dx * dx + dy * dy;
+    if (d2 > cursor2) continue;
+    addLink(a.x, a.y, pointer.x, pointer.y, 1 - Math.sqrt(d2) / CURSOR_LINK);
   }
 
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = palette.node;
-  ctx.shadowBlur = palette.glow;
-  ctx.shadowColor = palette.node;
-  nodes.forEach((n) => {
+  // Links first, so a node sits on top of the lines that reach it.
+  ctx.strokeStyle = palette.link;
+  bands.forEach((b, i) => {
+    if (!b.length) return;
+    ctx.globalAlpha = (i + 0.5) / BANDS;
     ctx.beginPath();
-    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-    ctx.fill();
+    for (let k = 0; k < b.length; k += 4) {
+      ctx.moveTo(b[k], b[k + 1]);
+      ctx.lineTo(b[k + 2], b[k + 3]);
+    }
+    ctx.stroke();
   });
-  ctx.shadowBlur = 0;
+  ctx.globalAlpha = 1;
+
+  if (palette.glow > 0) {
+    const img = glowSprite();
+    nodes.forEach((n) => {
+      const size = img.half * 2 * (n.r / R_MAX);
+      ctx.drawImage(img, n.x - size / 2, n.y - size / 2, size, size);
+    });
+  } else {
+    // No glow: every node in one path and one fill.
+    ctx.fillStyle = palette.node;
+    ctx.beginPath();
+    nodes.forEach((n) => {
+      ctx.moveTo(n.x + n.r, n.y);
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+  }
 }
 
-function step() {
+// k scales the drift, so a 30fps idle frame moves the same distance as two 60fps ones.
+function step(k = 1) {
   nodes.forEach((n) => {
-    n.x += n.vx;
-    n.y += n.vy;
+    n.x += n.vx * k;
+    n.y += n.vy * k;
 
     if (pointer.active) {
       const dx = n.x - pointer.x;
@@ -155,8 +204,7 @@ function buildCursor() {
 
 function moveCursor() {
   if (!dot) return;
-  dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
-  // The ring eases toward the dot, so it trails on a fast move.
+  // The dot moves in onPointerMove. The ring eases toward the dot, so it trails on a fast move.
   ringPos.x += (pointer.x - ringPos.x) * 0.18;
   ringPos.y += (pointer.y - ringPos.y) * 0.18;
   ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`;
@@ -188,6 +236,9 @@ function onPointerMove(event) {
   pointer.x = event.clientX;
   pointer.y = event.clientY;
   pointer.active = true;
+  pointer.movedAt = performance.now();
+  // Move the dot on the event itself, so a slow frame never makes the cursor lag.
+  if (dot) dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
 
   const card = event.target.closest?.(".card");
   if (card !== tilted) clearTilt();
@@ -215,29 +266,36 @@ function onPointerMove(event) {
 /* ---------- one loop ---------- */
 
 const FRAME = 15.5; // ms, so the work never runs faster than 60fps
+const IDLE_FRAME = 31; // ms: 30fps once the pointer rests, the drift is too slow to tell
+const IDLE_AFTER = 2000; // ms without a pointer move
 let last = 0;
 let running = false;
+let rafId = 0;
 
 function frame(now) {
   if (!running) return;
-  if (now - last >= FRAME) {
+  const idle = now - pointer.movedAt > IDLE_AFTER;
+  if (now - last >= (idle ? IDLE_FRAME : FRAME)) {
     last = now;
-    step();
+    step(idle ? 2 : 1);
     draw();
     moveCursor();
   }
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
 
 function start() {
   if (running) return;
   running = true;
   last = 0;
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
 
+// Cancel the pending frame too. A flag alone left it queued, so a hide and show
+// started a second loop beside it, and every tab switch added one more.
 function stop() {
   running = false;
+  cancelAnimationFrame(rafId);
 }
 
 /* ---------- wiring ---------- */
