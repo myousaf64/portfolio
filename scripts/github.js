@@ -71,6 +71,14 @@ async function loadRepos() {
   return repos;
 }
 
+// The arrow shows sighted users the link leaves the site. The hidden text tells screen readers.
+function externalMark() {
+  const mark = document.createElement("span");
+  mark.className = "ext";
+  mark.innerHTML = '<span aria-hidden="true">\u2197</span><span class="visually-hidden"> (opens in a new tab)</span>';
+  return mark;
+}
+
 function repoCard(repo) {
   const item = document.createElement("li");
   item.className = "card card--link reveal";
@@ -78,7 +86,9 @@ function repoCard(repo) {
   const title = document.createElement("h3");
   const link = document.createElement("a");
   link.href = repo.url;
-  link.textContent = repo.name;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.append(repo.name, externalMark());
   title.append(link);
 
   const description = document.createElement("p");

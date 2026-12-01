@@ -652,6 +652,7 @@ html[data-scrolled] .site-header__inner { min-height: var(--header-h-sm); }
 
 .card--link h3 a { text-decoration: none; }
 .card--link h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.ext { margin-left: 0.3em; font-size: 0.8em; color: var(--text-muted); }
 
 .card__desc { color: var(--text-muted); font-size: var(--step--1); flex: 1; }
 
@@ -668,6 +669,28 @@ html[data-scrolled] .site-header__inner { min-height: var(--header-h-sm); }
 
 .case dd { margin: 0; color: var(--text-muted); }
 .case dd + dt { margin-top: var(--space-3); }
+
+/* Delivered systems: the Result stays visible, the rest folds under "More info". */
+/* Each card takes its own height, so opening one does not stretch its row neighbour. */
+.grid:has(.case-more) { align-items: start; }
+.case-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--accent);
+}
+.case-more summary::-webkit-details-marker { display: none; }
+.case-more summary::before {
+  content: "\25B8";
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.case-more[open] summary::before { transform: rotate(90deg); }
+.case-more[open] summary { margin-bottom: var(--space-3); }
+.case-more summary:hover { text-decoration: underline; }
 
 /* Unwritten copy. It must look unfinished, so it cannot ship by accident. */
 .placeholder {
