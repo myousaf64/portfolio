@@ -217,6 +217,7 @@ function onPointerMove(event) {
 const FRAME = 15.5; // ms, so the work never runs faster than 60fps
 let last = 0;
 let running = false;
+let rafId = 0;
 
 function frame(now) {
   if (!running) return;
@@ -226,18 +227,21 @@ function frame(now) {
     draw();
     moveCursor();
   }
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
 
 function start() {
   if (running) return;
   running = true;
   last = 0;
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
 
+// Cancel the pending frame too. A flag alone left it queued, so a hide and show
+// started a second loop beside it, and every tab switch added one more.
 function stop() {
   running = false;
+  cancelAnimationFrame(rafId);
 }
 
 /* ---------- wiring ---------- */
