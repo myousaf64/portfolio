@@ -718,6 +718,18 @@ html[data-scrolled] .site-header__inner { min-height: var(--header-h-sm); }
 .card__media img,
 .card__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+/* Home card thumbnails: decorative, the card title carries the name. */
+.card__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+#work .grid { align-items: start; }
+
 .card__media--empty {
   display: grid;
   place-items: center;
