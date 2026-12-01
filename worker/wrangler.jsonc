@@ -1,0 +1,47 @@
+// Cloudflare Worker for the portfolio backend. Free plan only.
+// Secrets are never in this file. Set them with `npx wrangler secret put <NAME>`.
+{
+  "name": "portfolio-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio",
+      // PLACEHOLDER: paste the id that `npx wrangler d1 create portfolio` prints.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Per-IP limits. Counted per Cloudflare location, approximate. Period must be 10 or 60.
+  "ratelimits": [
+    { "name": "RL_HIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RL_FORM", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } },
+    { "name": "RL_LOGIN", "namespace_id": "1003", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  // Daily job: delete raw IPs after IP_RETENTION_DAYS, prune old rows.
+  "triggers": { "crons": ["0 3 * * *"] },
+
+  "vars": {
+    // Exact origins allowed to call /v1/*. No path, no trailing slash.
+    // `npm run dev` overrides this with http://localhost:8000.
+    "ALLOWED_ORIGINS": "https://myousaf64.github.io",
+    // "on" makes every route return 503. Also toggled at runtime from /admin.
+    "KILL_SWITCH": "off",
+    // Daily caps. Over the cap, analytics stops and the form returns 503.
+    // One hit costs about 4 written rows (row, 2 indexes, budget counter).
+    // 12000 hits = 48k of the 100k free writes per day, which leaves room for the rest.
+    "DAILY_HIT_CAP": "12000",
+    "DAILY_FORM_CAP": "200",
+    "DAILY_EVENT_CAP": "2000",
+    "IP_RETENTION_DAYS": "7",
+    "ANON_RETENTION_DAYS": "395",
+    // PLACEHOLDER: the Turnstile site key (public). The test key always passes.
+    "TURNSTILE_SITEKEY": "1x00000000000000000000AA"
+  }
+}
