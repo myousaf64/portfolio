@@ -652,6 +652,7 @@ html[data-scrolled] .site-header__inner { min-height: var(--header-h-sm); }
 
 .card--link h3 a { text-decoration: none; }
 .card--link h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.ext { margin-left: 0.3em; font-size: 0.8em; color: var(--text-muted); }
 
 .card__desc { color: var(--text-muted); font-size: var(--step--1); flex: 1; }
 
