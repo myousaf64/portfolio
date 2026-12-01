@@ -149,58 +149,51 @@
           </li>
 
           <li class="card reveal" id="fedros-omni">
-            <h3>FEDROS OMNI</h3>
+            <h3><a href="https://github.com/myousaf64/fedros-omni" target="_blank" rel="noopener">FEDROS OMNI<span class="ext"><span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span></a></h3>
             <p class="card__desc">
-              Self-improving agentic AI platform with evaluation pipelines and application-level
-              observability.
+              A reproducible benchmark for an LLM agent harness: task success and hallucination
+              rate, scored the same way on every run.
             </p>
-            <figure class="card__media card__media--empty">
-              <span>Screenshot to come</span>
-              <!-- Replace this whole <figure> with:
-              <figure class="card__media">
-                <video controls muted playsinline preload="none"
-                       poster="./assets/work/fedros-omni.webp" width="1600" height="900">
-                  <source src="./assets/work/fedros-omni.mp4" type="video/mp4" />
-                  <img src="./assets/work/fedros-omni.webp" alt="DESCRIBE THE SCREENSHOT"
-                       width="1600" height="900" loading="lazy" />
-                </video>
-              </figure>
-              -->
-            </figure>
             <dl class="case">
               <dt>Result</dt>
               <dd>
-                35% higher benchmark task success, 28% lower hallucination rate, about 40% lower
-                experiment cost and about 2x faster convergence over 5,000+ iterations on an
-                NVIDIA A100.
+                20 tasks over 3 seeds, offline, with no API key or GPU, in under a second. The
+                recorded run uses a rule-based stub, so it proves the harness and the scorer, not
+                agent quality. A real-model run is one command.
               </dd>
             </dl>
             <details class="case-more">
               <summary>More info</summary>
               <dl class="case">
                 <dt>Context</dt>
-                <dd>Private project, June 2026.</dd>
+                <dd>
+                  FEDROS is a team platform that offers government users self-improving AI agents,
+                  led by @maaz-codes. FEDROS OMNI is my standalone evaluation of it.
+                </dd>
                 <dt>My role</dt>
-                <dd>The agent graph, the evaluation pipeline and the observability layer.</dd>
+                <dd>
+                  On FEDROS: the first Workspace, Labs, FastAPI and engine scaffold, and
+                  multi-provider model support. On FEDROS OMNI: the task set, the scorer and its
+                  self-test.
+                </dd>
                 <dt>Problem</dt>
                 <dd>
-                  Raise agent task success and cut the hallucination rate across 50+ benchmark tasks.
+                  Show whether giving the agent context and allowing it to answer "unknown" raises
+                  task success and cuts hallucinations, with numbers anyone can rerun.
                 </dd>
                 <dt>Approach</dt>
                 <dd>
-                  LangChain and LangGraph over local LLMs with FAISS retrieval. Automated evaluation
-                  pipelines, real-time multi-agent tracing, Arabic and RTL support, and KPI dashboards
-                  built from 1,050+ interactions across 276 customers.
+                  Two configurations that differ by two switches and one retry, seeded runs with
+                  mean and spread, and a scorer that tests itself. Python standard library only.
                 </dd>
               </dl>
             </details>
             <ul class="tags">
-              <li class="tag">LangGraph</li>
-              <li class="tag">LangChain</li>
-              <li class="tag">FAISS</li>
-              <li class="tag">Local LLMs</li>
+              <li class="tag">Python</li>
+              <li class="tag">LLM evaluation</li>
+              <li class="tag">Agents</li>
             </ul>
-            <p class="card__note">Jun 2026 &middot; private repository</p>
+            <p class="card__note">Jun 2026 &middot; public repository</p>
           </li>
 
           <li class="card reveal" id="containerized-platform">

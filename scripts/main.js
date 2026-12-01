@@ -65,9 +65,11 @@ const METRICS_FDE = [
   [">99.9%", "uptime on a containerized platform", "containerized-platform"],
 ];
 
+// The FEDROS figures (5,000+ iterations, 28%) were removed on 2026-12-02: the
+// fedros-omni eval README records that no run behind them exists.
 const METRICS_AI = [
-  ["5,000+", "autonomous agent iterations on an NVIDIA A100", "fedros-omni"],
-  ["28%", "lower hallucination rate after evaluation and tool-use refinement", "fedros-omni"],
+  ["10K+", "industrial data points processed per session", "emx-network-twin"],
+  ["<200 ms", "inference latency on real-time pipelines", "emx-network-twin"],
   ["96%", "F1-score on held-out ICAO compliance data", "passport-icao"],
   ["94%+", "macro accuracy across 50+ identities", "employee-identity"],
 ];
