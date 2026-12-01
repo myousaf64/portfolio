@@ -770,6 +770,39 @@ html[data-scrolled] .site-header__inner { min-height: var(--header-h-sm); }
 .contact-list { list-style: none; display: grid; gap: var(--space-4); }
 .contact-list a { font-family: var(--font-mono); font-size: var(--step--1); }
 
+/* Shown by scripts/contact.js only when the backend is configured. */
+.contact-form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+  margin-bottom: var(--space-8);
+}
+@media (min-width: 720px) {
+  .contact-form { grid-template-columns: 1fr 1fr; }
+  .field--wide { grid-column: 1 / -1; }
+}
+.contact-form[hidden] { display: none; }
+.field { display: grid; gap: var(--space-1); }
+.field label { font-size: var(--step--1); font-weight: 600; }
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  width: 100%;
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input:focus-visible,
+.field textarea:focus-visible { border-color: var(--accent); }
+/* Honeypot: off-screen for people, still in the form for bots. */
+.field--trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+.contact-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.contact-form__status { color: var(--text-muted); font-size: var(--step--1); }
+.contact-form__note { color: var(--text-muted); font-size: var(--step--1); }
+
 /* ---------- footer ---------- */
 
 .site-footer {

@@ -4,8 +4,6 @@
 // Motion is handled entirely by the prefers-reduced-motion block in site.css.
 import { toggleTheme } from "./main.js";
 
-const EMAIL = "64yousaf@gmail.com";
-
 const PAGES = [
   { label: "Home", href: "./index.html", file: "index.html", icon: "⌂", key: "h" },
   { label: "Projects", href: "./projects.html", file: "projects.html", icon: "▦", key: "p" },
@@ -87,18 +85,6 @@ function outlineRows() {
   });
 }
 
-async function copyEmail(event) {
-  const button = event.currentTarget;
-  const text = button.querySelector("span:nth-child(2)");
-  try {
-    await navigator.clipboard.writeText(EMAIL);
-    text.textContent = "Email copied";
-  } catch {
-    text.textContent = EMAIL; // clipboard blocked: show it so it can be copied by hand
-  }
-  setTimeout(() => (text.textContent = "Copy email"), 1600);
-}
-
 const backdrop = document.createElement("div");
 backdrop.className = "sidebar-backdrop";
 
@@ -136,7 +122,7 @@ const sections = outlineRows();
 
 const actionRows = [
   row("a", { label: "Download CV", icon: "↓", href: "./assets/CV.pdf" }),
-  row("button", { label: "Copy email", icon: "✉", onClick: copyEmail }),
+  row("a", { label: "Contact form", icon: "✉", href: "./index.html#contact" }),
   row("button", { label: "Toggle theme", icon: "◑", onClick: toggleTheme }),
   row("a", { label: "GitHub", icon: "⌘", href: "https://github.com/myousaf64" }),
   row("a", { label: "LinkedIn", icon: "◎", href: "https://linkedin.com/in/myousaf64" }),
