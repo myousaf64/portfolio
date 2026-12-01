@@ -321,42 +321,50 @@
           <li class="card reveal" id="leaffliction-v2">
             <h3><a href="https://github.com/myousaf64/Leaffliction-V2" target="_blank" rel="noopener">Leaffliction-V2<span class="ext"><span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span></a></h3>
             <p class="card__desc">
-              Leaf disease image classification: dataset analysis, augmentation, transformation and
-              a classifier.
+              Upload a photo of an apple or grape leaf. The app names the disease, says how sure it
+              is, and paints a heatmap over the pixels it used to decide.
             </p>
             <figure class="card__media card__media--empty">
               <span>Screenshot to come</span>
-              <!-- Replace this whole <figure> with:
-              <figure class="card__media">
-                <video controls muted playsinline preload="none"
-                       poster="./assets/work/leaffliction-v2.webp" width="1600" height="900">
-                  <source src="./assets/work/leaffliction-v2.mp4" type="video/mp4" />
-                  <img src="./assets/work/leaffliction-v2.webp" alt="DESCRIBE THE SCREENSHOT"
-                       width="1600" height="900" loading="lazy" />
-                </video>
-              </figure>
-              -->
             </figure>
-            <!-- PLACEHOLDER. No CV mentions this project, so only the GitHub
-                 description above is sourced. Replace the four marked lines with
-                 the real context, role, problem and result. -->
             <dl class="case">
-              <dt>Context</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
-              <dt>My role</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
-              <dt>Problem</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
-              <dt>Approach</dt>
-              <dd>Dataset analysis, augmentation and transformation, then a classifier.</dd>
               <dt>Result</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
+              <dd>
+                100% top-1 accuracy on 723 held-out test images across 8 classes, and 7 to 13 ms
+                per leaf on a laptop GPU. It is a laboratory score: every photo is one leaf on a
+                plain backdrop, so it is a working demo, not a field tool.
+              </dd>
             </dl>
+            <details class="case-more">
+              <summary>More info</summary>
+              <dl class="case">
+                <dt>Context</dt>
+                <dd>
+                  A 42 school exercise that printed a class name in a terminal, rebuilt as a
+                  product: a web app, an explainable heatmap and a batch mode. Aug to Nov 2026.
+                </dd>
+                <dt>My role</dt>
+                <dd>Sole author: data split, training, inference, heatmap and the web app.</dd>
+                <dt>Problem</dt>
+                <dd>
+                  A model can be right for the wrong reason, for example by reading the background
+                  instead of the leaf. The answer has to show what it looked at.
+                </dd>
+                <dt>Approach</dt>
+                <dd>
+                  Images deduplicated by SHA-256, then split 80/10/10 with a fixed seed and a
+                  pixel-level leak audit. YOLO11n-cls fine-tuned at 224 px. Grad-CAM on every
+                  answer, and a batch mode that scores 64 leaves in 0.12 s.
+                </dd>
+              </dl>
+            </details>
             <ul class="tags">
               <li class="tag">Python</li>
-              <li class="tag">Computer Vision</li>
+              <li class="tag">YOLO11</li>
+              <li class="tag">Grad-CAM</li>
+              <li class="tag">Computer vision</li>
             </ul>
-            <p class="card__note">Public repository</p>
+            <p class="card__note">Aug - Nov 2026 &middot; public repository</p>
           </li>
         </ul>
       </section>
