@@ -177,6 +177,8 @@
         </div>
         <ul class="grid grid--2">
           <li class="card card--link reveal">
+            <img class="card__thumb" src="./assets/work/emx-network-twin-thumb.webp" alt=""
+                 width="640" height="360" loading="lazy" decoding="async" />
             <h3><a href="./projects.html#emx-network-twin">EMX Network Twin</a></h3>
             <p class="card__desc">
               Logistics decision platform: an end-to-end digital twin for 3 UAE delivery networks
@@ -208,77 +210,74 @@
           <li class="card card--link reveal">
             <h3><a href="./projects.html#fedros-omni">FEDROS OMNI</a></h3>
             <p class="card__desc">
-              Self-improving agentic AI platform with evaluation pipelines and application-level
-              observability.
+              A reproducible benchmark for an LLM agent harness: task success and hallucination
+              rate, scored the same way on every run.
             </p>
             <dl class="case">
               <dt>Problem</dt>
               <dd>
-                Raise agent task success and cut the hallucination rate across 50+ benchmark tasks.
+                Show whether context and an "unknown" option make an agent more right and less
+                made up, with numbers anyone can rerun.
               </dd>
               <dt>Result</dt>
               <dd>
-                35% higher task success, 28% lower hallucination rate, and about 40% lower
-                experiment cost over 5,000+ iterations on an NVIDIA A100.
-              </dd>
-            </dl>
-            <ul class="tags">
-              <li class="tag">LangGraph</li>
-              <li class="tag">LangChain</li>
-              <li class="tag">FAISS</li>
-              <li class="tag">Local LLMs</li>
-            </ul>
-            <p class="card__note">Jun 2026 &middot; private repository</p>
-          </li>
-
-          <li class="card card--link reveal">
-            <h3><a href="./projects.html#containerized-platform">Containerized Full-Stack Platform</a></h3>
-            <p class="card__desc">
-              Containerized full-stack environment with SSL, RBAC, Nginx, automated CI/CD and
-              Kubernetes orchestration.
-            </p>
-            <dl class="case">
-              <dt>Problem</dt>
-              <dd>
-                Run a real-time multiplayer backend for 100+ concurrent users with SSL, RBAC and
-                automated deploys.
-              </dd>
-              <dt>Result</dt>
-              <dd>Above 99.9% uptime, with no reported downtime incident.</dd>
-            </dl>
-            <ul class="tags">
-              <li class="tag">Docker</li>
-              <li class="tag">Kubernetes</li>
-              <li class="tag">Nginx</li>
-              <li class="tag">CI/CD</li>
-            </ul>
-            <p class="card__note">Sep 2025 &middot; private repository</p>
-          </li>
-
-          <li class="card card--link reveal">
-            <h3><a href="./projects.html#employee-identity">Employee Identity Recognition</a></h3>
-            <p class="card__desc">
-              End-to-end computer vision pipeline for employee identification, tuned for real-world
-              lighting and occlusion.
-            </p>
-            <dl class="case">
-              <dt>Problem</dt>
-              <dd>
-                Identify 50+ employees from CCTV frames under real-world lighting and occlusion.
-              </dd>
-              <dt>Result</dt>
-              <dd>
-                94%+ macro accuracy, and a 30% lower false acceptance rate after ArcFace embedding
-                threshold tuning.
+                20 tasks over 3 seeds, offline in under a second. The recorded run proves the harness
+                with a rule-based stub; a real-model run is one command.
               </dd>
             </dl>
             <ul class="tags">
               <li class="tag">Python</li>
-              <li class="tag">OpenCV</li>
-              <li class="tag">FaceNet</li>
-              <li class="tag">ArcFace</li>
+              <li class="tag">LLM evaluation</li>
+              <li class="tag">Agents</li>
             </ul>
-            <p class="card__note">Jun 2025 &middot; private repository</p>
+            <p class="card__note">Jun 2026 &middot; public repository</p>
+          </li>
+
+          <li class="card card--link reveal">
+            <img class="card__thumb" src="./assets/work/leaffliction-v2-thumb.webp" alt=""
+                 width="640" height="360" loading="lazy" decoding="async" />
+            <h3><a href="./projects.html#leaffliction-v2">Leaffliction-V2</a></h3>
+            <p class="card__desc">
+              Leaf disease classifier that explains itself: it names the disease and paints a
+              heatmap over the pixels it used to decide.
+            </p>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>A model can be right for the wrong reason. The answer has to show what it saw.</dd>
+              <dt>Result</dt>
+              <dd>
+                100% on 723 held-out lab images across 8 classes, 7 to 13 ms per leaf, with a
+                Grad-CAM heatmap on every answer.
+              </dd>
+            </dl>
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">YOLO11</li>
+              <li class="tag">Grad-CAM</li>
+            </ul>
+            <p class="card__note">Aug - Nov 2026 &middot; public repository</p>
+          </li>
+
+          <li class="card card--link reveal">
+            <img class="card__thumb" src="./assets/work/multilayer-perceptron-thumb.webp" alt=""
+                 width="640" height="360" loading="lazy" decoding="async" />
+            <h3><a href="./projects.html#multilayer-perceptron">multilayer-perceptron</a></h3>
+            <p class="card__desc">
+              A neural network with backpropagation, written from scratch in NumPy, for
+              breast-cancer diagnosis.
+            </p>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>Train a network with no neural-network library, and prove the gradients are right.</dd>
+              <dt>Result</dt>
+              <dd>About 99% validation accuracy, with backpropagation checked against a numerical gradient.</dd>
+            </dl>
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">NumPy</li>
+              <li class="tag">Neural networks</li>
+            </ul>
+            <p class="card__note">Jul - Nov 2026 &middot; public repository</p>
           </li>
         </ul>
       </section>

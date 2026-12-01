@@ -93,19 +93,15 @@
               Logistics decision platform: an end-to-end digital twin for 3 UAE delivery networks
               and 22 facilities, combining backend services, optimization and AI-assisted workflows.
             </p>
-            <figure class="card__media card__media--empty">
-              <span>Screenshot to come</span>
-              <!-- Replace this whole <figure> with:
-              <figure class="card__media">
-                <video controls muted playsinline preload="none"
-                       poster="./assets/work/emx-network-twin.webp" width="1600" height="900">
-                  <source src="./assets/work/emx-network-twin.mp4" type="video/mp4" />
-                  <img src="./assets/work/emx-network-twin.webp" alt="DESCRIBE THE SCREENSHOT"
-                       width="1600" height="900" loading="lazy" />
-                </video>
-              </figure>
-              -->
+            <figure class="card__media">
+              <video controls muted playsinline preload="none" aria-label="Screen recording: a planning question is drafted into a scenario, reviewed, simulated and answered with a recommended plan. Synthetic data."
+                     poster="./assets/work/emx-network-twin.webp" width="1600" height="900">
+                <source src="./assets/work/emx-network-twin.mp4" type="video/mp4" />
+                <img src="./assets/work/emx-network-twin.webp" alt="EMX Network Twin result screen: the recommended plan moves one zone and adds four vans, with cost, service level and backlog against the baseline."
+                     width="1600" height="900" loading="lazy" />
+              </video>
             </figure>
+            <p class="card__note">Demo on the synthetic test network, not EMX data.</p>
             <dl class="case">
               <dt>Result</dt>
               <dd>
@@ -149,58 +145,51 @@
           </li>
 
           <li class="card reveal" id="fedros-omni">
-            <h3>FEDROS OMNI</h3>
+            <h3><a href="https://github.com/myousaf64/fedros-omni" target="_blank" rel="noopener">FEDROS OMNI<span class="ext"><span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span></a></h3>
             <p class="card__desc">
-              Self-improving agentic AI platform with evaluation pipelines and application-level
-              observability.
+              A reproducible benchmark for an LLM agent harness: task success and hallucination
+              rate, scored the same way on every run.
             </p>
-            <figure class="card__media card__media--empty">
-              <span>Screenshot to come</span>
-              <!-- Replace this whole <figure> with:
-              <figure class="card__media">
-                <video controls muted playsinline preload="none"
-                       poster="./assets/work/fedros-omni.webp" width="1600" height="900">
-                  <source src="./assets/work/fedros-omni.mp4" type="video/mp4" />
-                  <img src="./assets/work/fedros-omni.webp" alt="DESCRIBE THE SCREENSHOT"
-                       width="1600" height="900" loading="lazy" />
-                </video>
-              </figure>
-              -->
-            </figure>
             <dl class="case">
               <dt>Result</dt>
               <dd>
-                35% higher benchmark task success, 28% lower hallucination rate, about 40% lower
-                experiment cost and about 2x faster convergence over 5,000+ iterations on an
-                NVIDIA A100.
+                20 tasks over 3 seeds, offline, with no API key or GPU, in under a second. The
+                recorded run uses a rule-based stub, so it proves the harness and the scorer, not
+                agent quality. A real-model run is one command.
               </dd>
             </dl>
             <details class="case-more">
               <summary>More info</summary>
               <dl class="case">
                 <dt>Context</dt>
-                <dd>Private project, June 2026.</dd>
+                <dd>
+                  FEDROS is a team platform that offers government users self-improving AI agents,
+                  led by @maaz-codes. FEDROS OMNI is my standalone evaluation of it.
+                </dd>
                 <dt>My role</dt>
-                <dd>The agent graph, the evaluation pipeline and the observability layer.</dd>
+                <dd>
+                  On FEDROS: the first Workspace, Labs, FastAPI and engine scaffold, and
+                  multi-provider model support. On FEDROS OMNI: the task set, the scorer and its
+                  self-test.
+                </dd>
                 <dt>Problem</dt>
                 <dd>
-                  Raise agent task success and cut the hallucination rate across 50+ benchmark tasks.
+                  Show whether giving the agent context and allowing it to answer "unknown" raises
+                  task success and cuts hallucinations, with numbers anyone can rerun.
                 </dd>
                 <dt>Approach</dt>
                 <dd>
-                  LangChain and LangGraph over local LLMs with FAISS retrieval. Automated evaluation
-                  pipelines, real-time multi-agent tracing, Arabic and RTL support, and KPI dashboards
-                  built from 1,050+ interactions across 276 customers.
+                  Two configurations that differ by two switches and one retry, seeded runs with
+                  mean and spread, and a scorer that tests itself. Python standard library only.
                 </dd>
               </dl>
             </details>
             <ul class="tags">
-              <li class="tag">LangGraph</li>
-              <li class="tag">LangChain</li>
-              <li class="tag">FAISS</li>
-              <li class="tag">Local LLMs</li>
+              <li class="tag">Python</li>
+              <li class="tag">LLM evaluation</li>
+              <li class="tag">Agents</li>
             </ul>
-            <p class="card__note">Jun 2026 &middot; private repository</p>
+            <p class="card__note">Jun 2026 &middot; public repository</p>
           </li>
 
           <li class="card reveal" id="containerized-platform">
@@ -322,48 +311,108 @@
       <section class="section container">
         <div class="section__head">
           <p class="eyebrow">Featured open source</p>
-          <h2>Leaf disease classification</h2>
+          <h2>Machine learning projects</h2>
         </div>
-        <ul class="grid">
+        <ul class="grid grid--2">
           <li class="card reveal" id="leaffliction-v2">
             <h3><a href="https://github.com/myousaf64/Leaffliction-V2" target="_blank" rel="noopener">Leaffliction-V2<span class="ext"><span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span></a></h3>
             <p class="card__desc">
-              Leaf disease image classification: dataset analysis, augmentation, transformation and
-              a classifier.
+              Upload a photo of an apple or grape leaf. The app names the disease, says how sure it
+              is, and paints a heatmap over the pixels it used to decide.
             </p>
-            <figure class="card__media card__media--empty">
-              <span>Screenshot to come</span>
-              <!-- Replace this whole <figure> with:
-              <figure class="card__media">
-                <video controls muted playsinline preload="none"
-                       poster="./assets/work/leaffliction-v2.webp" width="1600" height="900">
-                  <source src="./assets/work/leaffliction-v2.mp4" type="video/mp4" />
-                  <img src="./assets/work/leaffliction-v2.webp" alt="DESCRIBE THE SCREENSHOT"
-                       width="1600" height="900" loading="lazy" />
-                </video>
-              </figure>
-              -->
+            <figure class="card__media">
+              <video controls muted playsinline preload="none" aria-label="Screen recording: a leaf photo is uploaded, classified, and a slider reveals the Grad-CAM heatmap."
+                     poster="./assets/work/leaffliction-v2.webp" width="1600" height="900">
+                <source src="./assets/work/leaffliction-v2.mp4" type="video/mp4" />
+                <img src="./assets/work/leaffliction-v2.webp" alt="Leaffliction web app: an apple leaf classified as rust at 100% in 12 ms, beside a Grad-CAM heatmap of where the model looked."
+                     width="1600" height="900" loading="lazy" />
+              </video>
             </figure>
-            <!-- PLACEHOLDER. No CV mentions this project, so only the GitHub
-                 description above is sourced. Replace the four marked lines with
-                 the real context, role, problem and result. -->
             <dl class="case">
-              <dt>Context</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
-              <dt>My role</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
-              <dt>Problem</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
-              <dt>Approach</dt>
-              <dd>Dataset analysis, augmentation and transformation, then a classifier.</dd>
               <dt>Result</dt>
-              <dd><em class="placeholder">Placeholder: not written yet.</em></dd>
+              <dd>
+                100% top-1 accuracy on 723 held-out test images across 8 classes, and 7 to 13 ms
+                per leaf on a laptop GPU. It is a laboratory score: every photo is one leaf on a
+                plain backdrop, so it is a working demo, not a field tool.
+              </dd>
             </dl>
+            <details class="case-more">
+              <summary>More info</summary>
+              <dl class="case">
+                <dt>Context</dt>
+                <dd>
+                  A 42 school exercise that printed a class name in a terminal, rebuilt as a
+                  product: a web app, an explainable heatmap and a batch mode. Aug to Nov 2026.
+                </dd>
+                <dt>My role</dt>
+                <dd>Sole author: data split, training, inference, heatmap and the web app.</dd>
+                <dt>Problem</dt>
+                <dd>
+                  A model can be right for the wrong reason, for example by reading the background
+                  instead of the leaf. The answer has to show what it looked at.
+                </dd>
+                <dt>Approach</dt>
+                <dd>
+                  Images deduplicated by SHA-256, then split 80/10/10 with a fixed seed and a
+                  pixel-level leak audit. YOLO11n-cls fine-tuned at 224 px. Grad-CAM on every
+                  answer, and a batch mode that scores 64 leaves in 0.12 s.
+                </dd>
+              </dl>
+            </details>
             <ul class="tags">
               <li class="tag">Python</li>
-              <li class="tag">Computer Vision</li>
+              <li class="tag">YOLO11</li>
+              <li class="tag">Grad-CAM</li>
+              <li class="tag">Computer vision</li>
             </ul>
-            <p class="card__note">Public repository</p>
+            <p class="card__note">Aug - Nov 2026 &middot; public repository</p>
+          </li>
+
+          <li class="card reveal" id="multilayer-perceptron">
+            <h3><a href="https://github.com/myousaf64/multilayer-perceptron" target="_blank" rel="noopener">multilayer-perceptron<span class="ext"><span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span></a></h3>
+            <p class="card__desc">
+              A feedforward neural network with backpropagation, written from scratch, that
+              classifies breast-cancer diagnoses as malignant or benign from 30 features.
+            </p>
+            <figure class="card__media">
+              <img src="./assets/work/multilayer-perceptron.webp"
+                   alt="Training and validation loss falling, and accuracy rising to about 99%, over 84 epochs."
+                   width="1600" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <dl class="case">
+              <dt>Result</dt>
+              <dd>
+                About 99% validation accuracy. Backpropagation is checked against a numerical
+                gradient, and a test asserts at least 95% accuracy end to end.
+              </dd>
+            </dl>
+            <details class="case-more">
+              <summary>More info</summary>
+              <dl class="case">
+                <dt>Context</dt>
+                <dd>A 42 Abu Dhabi project. Jul to Nov 2026.</dd>
+                <dt>My role</dt>
+                <dd>Sole author.</dd>
+                <dt>Problem</dt>
+                <dd>
+                  Build and train a neural network with no neural-network library, and prove the
+                  gradients are right.
+                </dd>
+                <dt>Approach</dt>
+                <dd>
+                  NumPy for linear algebra only. Dense layers, sigmoid hidden activation, softmax
+                  output and categorical cross-entropy, two hidden layers of 24. The saved model
+                  carries its topology, weights and scaler, and training plots its own learning
+                  curves.
+                </dd>
+              </dl>
+            </details>
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">NumPy</li>
+              <li class="tag">Neural networks</li>
+            </ul>
+            <p class="card__note">Jul - Nov 2026 &middot; public repository</p>
           </li>
         </ul>
       </section>

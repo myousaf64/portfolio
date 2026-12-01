@@ -65,15 +65,17 @@ const METRICS_FDE = [
   [">99.9%", "uptime on a containerized platform", "containerized-platform"],
 ];
 
+// The FEDROS figures (5,000+ iterations, 28%) were removed on 2026-12-02: the
+// fedros-omni eval README records that no run behind them exists.
 const METRICS_AI = [
-  ["5,000+", "autonomous agent iterations on an NVIDIA A100", "fedros-omni"],
-  ["28%", "lower hallucination rate after evaluation and tool-use refinement", "fedros-omni"],
+  ["10K+", "industrial data points processed per session", "emx-network-twin"],
+  ["<200 ms", "inference latency on real-time pipelines", "emx-network-twin"],
   ["96%", "F1-score on held-out ICAO compliance data", "passport-icao"],
   ["94%+", "macro accuracy across 50+ identities", "employee-identity"],
 ];
 
 // order maps to the DOM order of the #work cards:
-// 0 EMX, 1 FEDROS OMNI, 2 Containerized platform, 3 Employee identity.
+// 0 EMX, 1 FEDROS OMNI, 2 Leaffliction-V2, 3 multilayer-perceptron.
 const ROLES = {
   fde: {
     value:
@@ -89,7 +91,7 @@ const ROLES = {
     tagline: "AI/ML Engineer. LLM and agentic AI, computer vision and MLOps.",
     cv: "CV-ai.pdf",
     metrics: METRICS_AI,
-    order: [1, 0, 3, 2],
+    order: [2, 0, 1, 3],
   },
   // No CV states an MLOps metric, so this role reuses the AI set.
   mlops: {
@@ -99,7 +101,7 @@ const ROLES = {
       "MLOps and evaluation pipelines. Model monitoring with MLflow, Weights & Biases, Kubeflow and Airflow.",
     cv: "CV-ai.pdf",
     metrics: METRICS_AI,
-    order: [2, 0, 1, 3],
+    order: [1, 0, 2, 3],
   },
   freelance: {
     value:
@@ -108,7 +110,7 @@ const ROLES = {
       "Contract engineer in Abu Dhabi. AI systems, full-stack delivery and secure infrastructure.",
     cv: "CV-fde.pdf",
     metrics: METRICS_FDE,
-    order: [0, 2, 1, 3],
+    order: [0, 1, 2, 3],
   },
 };
 
