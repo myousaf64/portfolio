@@ -90,7 +90,7 @@
             <p class="hero__meta reveal">Abu Dhabi, UAE</p>
             <p class="availability reveal">Open to full-time roles in the UAE, available now.</p>
             <div class="btn-row reveal">
-              <a class="btn btn--primary" href="mailto:64yousaf@gmail.com">Email me</a>
+              <a class="btn btn--primary" href="#contact">Contact me</a>
               <a class="btn btn--outlined" href="./assets/CV-fde.pdf" data-cv download>Download CV</a>
               <a class="btn btn--outlined" href="#work">See my work</a>
             </div>
@@ -334,11 +334,41 @@
           <h2>Get in touch</h2>
           <p class="availability">Open to full-time roles in the UAE, available now.</p>
         </div>
+        <form class="contact-form" data-contact hidden>
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+          </div>
+          <div class="field field--wide">
+            <label for="cf-subject">Subject</label>
+            <input id="cf-subject" name="subject" type="text" required maxlength="150" />
+          </div>
+          <div class="field field--wide">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="4000"></textarea>
+          </div>
+          <div class="field--trap" aria-hidden="true">
+            <label for="cf-website">Leave this empty</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="field--wide" data-turnstile></div>
+          <div class="field--wide contact-form__actions">
+            <button class="btn btn--primary" type="submit">Send message</button>
+            <p class="contact-form__status" data-contact-status role="status" aria-live="polite"></p>
+          </div>
+          <p class="contact-form__note field--wide">
+            Your message is stored privately and read only by me. See the
+            <a href="./privacy.html">privacy notice</a>.
+          </p>
+        </form>
+        <p class="prose" data-contact-fallback>
+          The fastest way to reach me is a message on LinkedIn.
+        </p>
         <ul class="contact-list">
-          <li>
-            <p class="eyebrow">Email</p>
-            <a href="mailto:64yousaf@gmail.com">64yousaf@gmail.com</a>
-          </li>
           <li>
             <p class="eyebrow">LinkedIn</p>
             <a href="https://linkedin.com/in/myousaf64">linkedin.com/in/myousaf64</a>
@@ -365,6 +395,7 @@
     <script src="./scripts/fx.js" type="module"></script>
     <script src="./scripts/sidebar.js" type="module"></script>
     <script src="./scripts/track.js" type="module"></script>
+    <script src="./scripts/contact.js" type="module"></script>
     <script src="./scripts/github.js" type="module"></script>
   </body>
 </html>
