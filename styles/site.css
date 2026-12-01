@@ -168,7 +168,7 @@ html[data-scrolled] .site-header { border-bottom-color: var(--line); box-shadow:
 
 html[data-scrolled] .site-header__inner { min-height: var(--header-h-sm); }
 
-/* scroll progress, driven by --progress on <html> */
+/* scroll progress, driven by --progress on .site-header (set by main.js) */
 .site-header::after {
   content: "";
   position: absolute;

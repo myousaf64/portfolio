@@ -198,6 +198,9 @@ revealIn();
 /* ---------- scroll progress and header shrink ---------- */
 
 let ticking = false;
+// --progress lives on the header, not on <html>: a custom property changed on the
+// root restyles the whole page on every scroll frame.
+const header = document.querySelector(".site-header");
 
 function onScroll() {
   if (ticking) return;
@@ -205,9 +208,9 @@ function onScroll() {
   requestAnimationFrame(() => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const y = window.scrollY;
-    root.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : "0");
-    if (y > 8) root.setAttribute("data-scrolled", "");
-    else root.removeAttribute("data-scrolled");
+    header?.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : "0");
+    const scrolled = y > 8;
+    if (scrolled !== root.hasAttribute("data-scrolled")) root.toggleAttribute("data-scrolled", scrolled);
     ticking = false;
   });
 }
