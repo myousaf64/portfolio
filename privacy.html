@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy - Mohammad Yousaf</title>
+    <meta
+      name="description"
+      content="What this site records about visitors, why, and for how long."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Privacy - Mohammad Yousaf" />
+    <meta
+      property="og:description"
+      content="What this site records about visitors, why, and for how long."
+    />
+    <meta property="og:url" content="https://myousaf64.github.io/portfolio/privacy.html" />
+    <meta property="og:image" content="https://myousaf64.github.io/portfolio/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mohammad Yousaf, Forward Deployed Engineer. AI systems that reach daily use."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy - Mohammad Yousaf" />
+    <meta name="twitter:description" content="What this site records about visitors, why, and for how long." />
+    <meta name="twitter:image" content="https://myousaf64.github.io/portfolio/assets/og.png" />
+    <link rel="canonical" href="https://myousaf64.github.io/portfolio/privacy.html" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="./index.html">MY</a>
+        <div class="nav">
+          <nav aria-label="Primary navigation">
+            <ul class="nav__links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./projects.html">Projects</a></li>
+              <li><a href="./experience.html">Experience</a></li>
+            </ul>
+          </nav>
+          <button class="nav-trigger" type="button" id="nav-trigger" hidden
+                  aria-expanded="false" aria-controls="sidebar" aria-label="Open the site menu">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+            <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd>
+          </button>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <span class="theme-toggle__light" aria-hidden="true">&#9680;</span>
+            <span class="theme-toggle__dark" aria-hidden="true">&#9681;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section container">
+        <h1>Privacy</h1>
+        <p class="prose">Last updated 2026-12-01. This notice covers this site and its contact form.</p>
+      </section>
+
+      <section class="section container">
+        <h2>What a page view records</h2>
+        <p class="prose">
+          Each page sends one request to my backend on Cloudflare. It stores the page, the
+          referring site (host name only), the time, your approximate country and region, your
+          browser, operating system and device type, a random session id, and your IP address.
+        </p>
+        <p class="prose">
+          I use this to see which pages people read and where they come from, and to detect and
+          block abuse. I do not fingerprint devices, track you across sites, show ads, or sell or
+          share the data.
+        </p>
+      </section>
+
+      <section class="section container">
+        <h2>How long it is kept</h2>
+        <p class="prose">
+          IP addresses are deleted automatically after 7 days. The rest is kept without the IP for
+          up to 13 months. Security logs are deleted after 30 days.
+        </p>
+      </section>
+
+      <section class="section container">
+        <h2>Cookies and opting out</h2>
+        <p class="prose">
+          This site sets no cookies. The session id lives in your browser's session storage and is
+          gone when you close the tab. If your browser sends Do Not Track or Global Privacy
+          Control, or blocks JavaScript, nothing is recorded. Cloudflare Web Analytics, when
+          enabled, counts views in aggregate and also sets no cookies.
+        </p>
+      </section>
+
+      <section class="section container">
+        <h2>The contact form</h2>
+        <p class="prose">
+          The form stores your name, email, subject, message and IP address. Only I can read it.
+          The IP is deleted after 7 days. A message stays until I delete it. Cloudflare Turnstile
+          checks that the sender is not a bot.
+        </p>
+      </section>
+
+      <section class="section container">
+        <h2>Other services</h2>
+        <p class="prose">
+          GitHub Pages hosts the site. Cloudflare runs the backend and the database. The pages
+          also load fonts from Google Fonts and the repository list from the GitHub API. Each of
+          these services sees your IP address under its own privacy policy.
+        </p>
+      </section>
+
+      <section class="section container">
+        <h2>Deletion</h2>
+        <p class="prose">
+          To have your data deleted, send a request through the
+          <a href="./index.html#contact">contact form</a> or on
+          <a href="https://linkedin.com/in/myousaf64">LinkedIn</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Mohammad Yousaf &middot; Abu Dhabi, UAE</p>
+        <p>
+          <a href="./assets/CV-fde.pdf" data-cv download>Download CV</a> &middot;
+          <a href="./privacy.html">Privacy</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="./scripts/main.js" type="module"></script>
+    <script src="./scripts/fx.js" type="module"></script>
+    <script src="./scripts/sidebar.js" type="module"></script>
+    <script src="./scripts/track.js" type="module"></script>
+  </body>
+</html>
