@@ -315,9 +315,9 @@
       <section class="section container">
         <div class="section__head">
           <p class="eyebrow">Featured open source</p>
-          <h2>Leaf disease classification</h2>
+          <h2>Machine learning projects</h2>
         </div>
-        <ul class="grid">
+        <ul class="grid grid--2">
           <li class="card reveal" id="leaffliction-v2">
             <h3><a href="https://github.com/myousaf64/Leaffliction-V2" target="_blank" rel="noopener">Leaffliction-V2<span class="ext"><span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span></a></h3>
             <p class="card__desc">
@@ -365,6 +365,51 @@
               <li class="tag">Computer vision</li>
             </ul>
             <p class="card__note">Aug - Nov 2026 &middot; public repository</p>
+          </li>
+
+          <li class="card reveal" id="multilayer-perceptron">
+            <h3><a href="https://github.com/myousaf64/multilayer-perceptron" target="_blank" rel="noopener">multilayer-perceptron<span class="ext"><span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span></a></h3>
+            <p class="card__desc">
+              A feedforward neural network with backpropagation, written from scratch, that
+              classifies breast-cancer diagnoses as malignant or benign from 30 features.
+            </p>
+            <figure class="card__media card__media--empty">
+              <span>Screenshot to come</span>
+            </figure>
+            <dl class="case">
+              <dt>Result</dt>
+              <dd>
+                About 99% validation accuracy. Backpropagation is checked against a numerical
+                gradient, and a test asserts at least 95% accuracy end to end.
+              </dd>
+            </dl>
+            <details class="case-more">
+              <summary>More info</summary>
+              <dl class="case">
+                <dt>Context</dt>
+                <dd>A 42 Abu Dhabi project. Jul to Nov 2026.</dd>
+                <dt>My role</dt>
+                <dd>Sole author.</dd>
+                <dt>Problem</dt>
+                <dd>
+                  Build and train a neural network with no neural-network library, and prove the
+                  gradients are right.
+                </dd>
+                <dt>Approach</dt>
+                <dd>
+                  NumPy for linear algebra only. Dense layers, sigmoid hidden activation, softmax
+                  output and categorical cross-entropy, two hidden layers of 24. The saved model
+                  carries its topology, weights and scaler, and training plots its own learning
+                  curves.
+                </dd>
+              </dl>
+            </details>
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">NumPy</li>
+              <li class="tag">Neural networks</li>
+            </ul>
+            <p class="card__note">Jul - Nov 2026 &middot; public repository</p>
           </li>
         </ul>
       </section>
