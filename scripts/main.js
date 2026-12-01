@@ -75,7 +75,7 @@ const METRICS_AI = [
 ];
 
 // order maps to the DOM order of the #work cards:
-// 0 EMX, 1 FEDROS OMNI, 2 Containerized platform, 3 Employee identity.
+// 0 EMX, 1 FEDROS OMNI, 2 Leaffliction-V2, 3 multilayer-perceptron.
 const ROLES = {
   fde: {
     value:
@@ -91,7 +91,7 @@ const ROLES = {
     tagline: "AI/ML Engineer. LLM and agentic AI, computer vision and MLOps.",
     cv: "CV-ai.pdf",
     metrics: METRICS_AI,
-    order: [1, 0, 3, 2],
+    order: [2, 0, 1, 3],
   },
   // No CV states an MLOps metric, so this role reuses the AI set.
   mlops: {
@@ -101,7 +101,7 @@ const ROLES = {
       "MLOps and evaluation pipelines. Model monitoring with MLflow, Weights & Biases, Kubeflow and Airflow.",
     cv: "CV-ai.pdf",
     metrics: METRICS_AI,
-    order: [2, 0, 1, 3],
+    order: [1, 0, 2, 3],
   },
   freelance: {
     value:
@@ -110,7 +110,7 @@ const ROLES = {
       "Contract engineer in Abu Dhabi. AI systems, full-stack delivery and secure infrastructure.",
     cv: "CV-fde.pdf",
     metrics: METRICS_FDE,
-    order: [0, 2, 1, 3],
+    order: [0, 1, 2, 3],
   },
 };
 

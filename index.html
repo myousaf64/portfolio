@@ -232,53 +232,46 @@
           </li>
 
           <li class="card card--link reveal">
-            <h3><a href="./projects.html#containerized-platform">Containerized Full-Stack Platform</a></h3>
+            <h3><a href="./projects.html#leaffliction-v2">Leaffliction-V2</a></h3>
             <p class="card__desc">
-              Containerized full-stack environment with SSL, RBAC, Nginx, automated CI/CD and
-              Kubernetes orchestration.
+              Leaf disease classifier that explains itself: it names the disease and paints a
+              heatmap over the pixels it used to decide.
             </p>
             <dl class="case">
               <dt>Problem</dt>
-              <dd>
-                Run a real-time multiplayer backend for 100+ concurrent users with SSL, RBAC and
-                automated deploys.
-              </dd>
-              <dt>Result</dt>
-              <dd>Above 99.9% uptime, with no reported downtime incident.</dd>
-            </dl>
-            <ul class="tags">
-              <li class="tag">Docker</li>
-              <li class="tag">Kubernetes</li>
-              <li class="tag">Nginx</li>
-              <li class="tag">CI/CD</li>
-            </ul>
-            <p class="card__note">Sep 2025 &middot; private repository</p>
-          </li>
-
-          <li class="card card--link reveal">
-            <h3><a href="./projects.html#employee-identity">Employee Identity Recognition</a></h3>
-            <p class="card__desc">
-              End-to-end computer vision pipeline for employee identification, tuned for real-world
-              lighting and occlusion.
-            </p>
-            <dl class="case">
-              <dt>Problem</dt>
-              <dd>
-                Identify 50+ employees from CCTV frames under real-world lighting and occlusion.
-              </dd>
+              <dd>A model can be right for the wrong reason. The answer has to show what it saw.</dd>
               <dt>Result</dt>
               <dd>
-                94%+ macro accuracy, and a 30% lower false acceptance rate after ArcFace embedding
-                threshold tuning.
+                100% on 723 held-out lab images across 8 classes, 7 to 13 ms per leaf, with a
+                Grad-CAM heatmap on every answer.
               </dd>
             </dl>
             <ul class="tags">
               <li class="tag">Python</li>
-              <li class="tag">OpenCV</li>
-              <li class="tag">FaceNet</li>
-              <li class="tag">ArcFace</li>
+              <li class="tag">YOLO11</li>
+              <li class="tag">Grad-CAM</li>
             </ul>
-            <p class="card__note">Jun 2025 &middot; private repository</p>
+            <p class="card__note">Aug - Nov 2026 &middot; public repository</p>
+          </li>
+
+          <li class="card card--link reveal">
+            <h3><a href="./projects.html#multilayer-perceptron">multilayer-perceptron</a></h3>
+            <p class="card__desc">
+              A neural network with backpropagation, written from scratch in NumPy, for
+              breast-cancer diagnosis.
+            </p>
+            <dl class="case">
+              <dt>Problem</dt>
+              <dd>Train a network with no neural-network library, and prove the gradients are right.</dd>
+              <dt>Result</dt>
+              <dd>About 99% validation accuracy, with backpropagation checked against a numerical gradient.</dd>
+            </dl>
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">NumPy</li>
+              <li class="tag">Neural networks</li>
+            </ul>
+            <p class="card__note">Jul - Nov 2026 &middot; public repository</p>
           </li>
         </ul>
       </section>
