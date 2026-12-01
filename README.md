@@ -45,6 +45,20 @@ longer matched its `.scss` source. `styles/` now holds plain CSS only.
 Before you open a pull request, run the checklist in `AGENTS.md` under
 **Verify**. See `docs/decisions.md` for why the site is built this way.
 
+## Adding project media
+
+Each case-study card on `projects.html` has a commented `<figure>` slot. To fill one:
+
+1. Save a still as `assets/work/<slug>.webp` and a short clip as
+   `assets/work/<slug>.mp4`. The slug is the card's `id`, for example
+   `emx-network-twin`.
+2. Replace the `card__media--empty` figure with the commented markup below it,
+   and write a real `alt` text.
+
+Use MP4 or WebM, not GIF. A GIF of the same clip is about 5-10 times larger and
+slows the page. Keep `preload="none"` and the poster, so nothing downloads until
+the visitor presses play. Aim for 1600x900, under 2 MB per clip.
+
 ## Backend
 
 ### What is where
